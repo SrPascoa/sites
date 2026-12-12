@@ -48,17 +48,19 @@ export default function Contact() {
   }
 
   return (
-    <section id="contato" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
+    <section id="contato" className="relative overflow-hidden py-12 max-sm:border-t max-sm:border-brand-orange/40 max-sm:bg-[#24130a] sm:py-24 lg:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-brand-orange/10 blur-[130px]" />
       </div>
 
       <Container>
-        <div className="grid gap-10 sm:gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="grid gap-8 sm:gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <SectionHeading
               align="left"
               kicker="Vamos falar"
+              icon={Send}
+              tone="orange"
               title={
                 <>
                   O próximo cliente <span className="text-gradient">já está a procurar</span>
@@ -68,33 +70,33 @@ export default function Contact() {
             />
 
             <Reveal delay={0.1}>
-              <ul className="mt-8 space-y-5 sm:mt-10">
+              <ul className="mt-6 space-y-3 sm:mt-10 sm:space-y-5">
                 <li className="flex items-start gap-4">
                   <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
                   <div>
                     <p className="font-semibold">Resposta no próprio dia útil</p>
-                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Com o valor final, antes de começarmos.</p>
+                    <p className="text-sm text-zinc-400 max-sm:hidden">Com o valor final, antes de começarmos.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
                   <div>
                     <p className="font-semibold">{contact.hours}</p>
-                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Mensagens fora deste horário são respondidas no dia seguinte.</p>
+                    <p className="text-sm text-zinc-400 max-sm:hidden">Mensagens fora deste horário são respondidas no dia seguinte.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
                   <div>
                     <p className="font-semibold">{contact.location}</p>
-                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Tudo por WhatsApp. Se quiser falar, ligamos quando o site estiver pronto para ver.</p>
+                    <p className="text-sm text-zinc-400 max-sm:hidden">Tudo por WhatsApp. Se quiser falar, ligamos quando o site estiver pronto para ver.</p>
                   </div>
                 </li>
               </ul>
             </Reveal>
 
             <Reveal delay={0.18}>
-              <div className="mt-9 flex flex-col flex-wrap gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-col flex-wrap sm:mt-9 gap-3 sm:flex-row">
                 <ButtonLink href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="sm:w-auto">
                   <WhatsAppIcon className="h-4 w-4" />
                   {contact.whatsappLabel}
@@ -110,7 +112,7 @@ export default function Contact() {
           <Reveal delay={0.12}>
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-white/10 bg-zinc-950/60 p-5 backdrop-blur-sm min-[400px]:p-7 sm:p-9"
+              className="rounded-3xl border border-white/10 bg-zinc-950/60 p-5 max-sm:bg-zinc-950 backdrop-blur-sm sm:p-9"
             >
               <div className="space-y-5">
                 <div>
@@ -177,7 +179,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="message"
-                    rows={4}
+                    rows={3}
                     value={form.message}
                     onChange={set('message')}
                     autoCapitalize="sentences"

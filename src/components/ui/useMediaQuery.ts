@@ -14,3 +14,6 @@ export function useMediaQuery(query: string) {
 
   return matches;
 }
+
+/** Telemóvel: o mesmo limite do `sm` do Tailwind (640px). */
+export const useIsPhone = () => useMediaQuery('(max-width: 639.98px)');

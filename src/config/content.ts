@@ -273,7 +273,11 @@ export const plans = [
 
 /** Serviço só para empresas (B2B), por isso os preços são anunciados sem IVA. A particulares teriam de incluir IVA. */
 export const pricingNote =
-  'Serviço exclusivo para empresas. Valores sem IVA, que acresce à taxa legal em vigor. Nos planos Presença e Negócio, o preço paga-se em duas partes: 50% quando aprova o site, antes do registo do domínio, e 50% quando o site estiver no ar. O preço inclui um ano de domínio, alojamento, SSL e pequenas alterações, a contar desse dia; a anuidade só começa no segundo ano. Nos projetos à medida, as condições vão no orçamento. Páginas extra, loja online e alterações maiores são orçamentadas antes — nunca há surpresas na fatura.';
+  'Serviço exclusivo para empresas. Valores sem IVA, que acresce à taxa legal em vigor.';
+
+/** Continuação da nota: no telemóvel abre ao toque; nos outros ecrãs vem logo a seguir. */
+export const pricingTerms =
+  'Nos planos Presença e Negócio, o preço paga-se em duas partes: 50% quando aprova o site, antes do registo do domínio, e 50% quando o site estiver no ar. O preço inclui um ano de domínio, alojamento, SSL e pequenas alterações, a contar desse dia; a anuidade só começa no segundo ano. Nos projetos à medida, as condições vão no orçamento. Páginas extra, loja online e alterações maiores são orçamentadas antes — nunca há surpresas na fatura.';
 
 export const faq = [
   {

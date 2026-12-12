@@ -1,8 +1,10 @@
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import { company, contact, fullAddress, legalPages, navLinks, site, whatsappUrl } from '../config/site';
 import { serviceGroups } from '../config/content';
+import { AccordionRow } from './ui/Accordion';
 import Logo from './ui/Logo';
 import { Container } from './ui/Section';
+import { useIsPhone } from './ui/useMediaQuery';
 import { FacebookIcon, InstagramIcon, LinkedInIcon, TelegramIcon, XIcon, YouTubeIcon } from './ui/icons';
 
 const socials = [
@@ -18,12 +20,41 @@ const socials = [
 const linkClass =
   'py-1.5 text-sm text-zinc-400 transition-colors hover:text-brand-orange lg:[@media(pointer:fine)]:py-0';
 
+const headingClass = 'text-sm font-semibold uppercase tracking-wider text-zinc-200';
+const listClass = 'space-y-1 lg:[@media(pointer:fine)]:space-y-3';
+
+const navList = (
+  <ul className={listClass}>
+    {[...navLinks, { label: 'Sobre', href: '#sobre' }].map((link) => (
+      <li key={link.href}>
+        <a href={link.href} className={`inline-block ${linkClass}`}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
+const serviceList = (
+  <ul className={listClass}>
+    {serviceGroups.map((group) => (
+      <li key={group.id}>
+        <a href="#servicos" className={`inline-block ${linkClass}`}>
+          {group.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
 export default function Footer() {
+  const isPhone = useIsPhone();
+
   return (
     <footer className="border-t border-white/10 bg-black/60">
       {/* Folga em baixo para o botão flutuante do WhatsApp não tapar o copyright. */}
-      <Container className="pb-[calc(7rem+env(safe-area-inset-bottom))] pt-12 sm:pt-16 lg:pt-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-12 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr]">
+      <Container className="pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-10 sm:pt-16 lg:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-12 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr]">
           <div className="col-span-2 lg:col-span-1">
             <a href="#topo" aria-label={`${site.name} ${site.nameAccent} — início`}>
               <Logo size="sm" />
@@ -48,40 +79,34 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Navegação do rodapé">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-200">Navegar</h2>
-            <ul className="mt-4 space-y-1 lg:mt-5 lg:[@media(pointer:fine)]:space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className={`inline-block ${linkClass}`}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#sobre" className={`inline-block ${linkClass}`}>
-                  Sobre
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-200">Serviços</h2>
-            <ul className="mt-4 space-y-1 lg:mt-5 lg:[@media(pointer:fine)]:space-y-3">
-              {serviceGroups.map((group) => (
-                <li key={group.id}>
-                  <a href="#servicos" className={`inline-block ${linkClass}`}>
-                    {group.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Telemóvel: as duas listas de links abrem ao toque; o contacto fica sempre à vista. */}
+          {isPhone ? (
+            <div className="col-span-2 border-t border-white/10">
+              <nav aria-label="Navegação do rodapé">
+                <AccordionRow heading="h2" title="Navegar">
+                  {navList}
+                </AccordionRow>
+              </nav>
+              <AccordionRow heading="h2" title="Serviços">
+                {serviceList}
+              </AccordionRow>
+            </div>
+          ) : (
+            <>
+              <nav aria-label="Navegação do rodapé">
+                <h2 className={headingClass}>Navegar</h2>
+                <div className="mt-4 lg:mt-5">{navList}</div>
+              </nav>
+              <div>
+                <h2 className={headingClass}>Serviços</h2>
+                <div className="mt-4 lg:mt-5">{serviceList}</div>
+              </div>
+            </>
+          )}
 
           <div className="col-span-2 lg:col-span-1">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-200">Contacto</h2>
-            <ul className="mt-5 space-y-4">
+            <h2 className={headingClass}>Contacto</h2>
+            <ul className="mt-3 space-y-1.5 sm:mt-5 sm:space-y-4">
               <li>
                 <a
                   href={whatsappUrl()}
@@ -107,7 +132,7 @@ export default function Footer() {
                   {company.address.postalCode} {company.address.city}, {company.address.country}
                 </address>
               </li>
-              <li className="text-sm leading-relaxed text-zinc-500">
+              <li className="text-sm leading-relaxed text-zinc-500 max-sm:hidden">
                 {contact.location}
                 <br />
                 {contact.hours}
@@ -116,7 +141,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 space-y-3 border-t sm:mt-14 border-white/10 pt-8 text-xs leading-relaxed text-zinc-500">
+        <div className="mt-7 space-y-3 border-t border-white/10 pt-6 sm:mt-14 sm:pt-8 text-xs leading-relaxed text-zinc-500">
           <p>
             {company.legalName} · NIPC {company.nipc} · NIF Comunitário {company.vatId} · {fullAddress}
           </p>
@@ -162,7 +187,7 @@ export default function Footer() {
           <p className="text-sm text-zinc-500">
             © {new Date().getFullYear()} {company.legalName} Todos os direitos reservados.
           </p>
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-600">Design · Google · Pedidos</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-zinc-600 max-sm:hidden">Design · Google · Pedidos</p>
         </div>
       </Container>
     </footer>
