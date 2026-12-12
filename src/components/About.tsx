@@ -1,6 +1,7 @@
-import { Eye, Handshake, Receipt, ShieldCheck } from 'lucide-react';
+import { Eye, Handshake, ReceiptEuro, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { differentiators } from '../config/content';
+import fabioPascoa from '../assets/fabio-pascoa.webp';
+import { differentiators, person } from '../config/content';
 import { contact, site } from '../config/site';
 import Reveal from './ui/Reveal';
 import { Container, SectionHeading } from './ui/Section';
@@ -8,53 +9,72 @@ import { Container, SectionHeading } from './ui/Section';
 const icons: Record<string, LucideIcon> = {
   eye: Eye,
   shieldCheck: ShieldCheck,
-  receipt: Receipt,
+  receipt: ReceiptEuro,
   handshake: Handshake,
 };
 
 export default function About() {
   return (
-    <section id="sobre" className="border-y border-white/10 bg-white/[0.04] lg:border-white/5 lg:bg-black/40 py-16 sm:py-24 lg:py-32">
+    <section
+      id="sobre"
+      className="border-y border-white/10 bg-white/[0.04] lg:border-white/5 lg:bg-black/40 py-16 sm:py-24 lg:py-32"
+    >
       <Container>
-        <div className="grid gap-10 sm:gap-14 lg:grid-cols-2 lg:items-center lg:gap-20">
+        {/* Telemóvel: título, fotografia, resto. A partir de lg a fotografia ocupa a coluna esquerda. */}
+        <div className="grid gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8 xl:gap-x-20">
+          <SectionHeading
+            align="left"
+            kicker="Sobre a Brivon"
+            title="Quem está por trás"
+            subtitle={`A ${site.name} faz sites para negócios que não têm tempo para pensar em sites. Envia-nos o essencial por WhatsApp, tratamos do resto e só publicamos quando estiver satisfeito.`}
+            className="lg:col-start-2"
+          />
+
+          <Reveal className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <figure className="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] lg:max-w-none">
+              <img
+                src={fabioPascoa}
+                alt={`${person.name}, da ${site.name}`}
+                width={1100}
+                height={1100}
+                loading="lazy"
+                className="aspect-square w-full object-cover"
+              />
+              <figcaption className="p-6 sm:p-7">
+                <span className="block font-display text-2xl font-bold text-white">{person.name}</span>
+                <span className="mt-1.5 block text-pretty leading-relaxed text-zinc-300">{person.role}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+
           <div>
-            <SectionHeading
-              align="left"
-              kicker="Sobre a Brivon"
-              title="Quem está por trás"
-              subtitle={`A ${site.name} faz sites para negócios que não têm tempo para pensar em sites. Falamos consigo 15 minutos, tratamos do resto e só publicamos quando estiver satisfeito.`}
-            />
-
             <Reveal delay={0.12}>
-              <div className="mt-7 space-y-4 border-l-2 border-brand-orange/40 pl-5 sm:mt-9 sm:pl-6">
-                <p className="text-pretty leading-relaxed text-zinc-400">
-                  {/* TODO: nome e fotografia de quem fala com o cliente — "É comigo que fala desde a primeira conversa." */}
-                  Trabalhamos com negócios de todo o país, sempre com contacto direto com quem faz o seu site — não com
-                  um intermediário que repassa pedidos.
-                </p>
-                <p className="text-sm text-zinc-500">
-                  {contact.location} · {contact.hours}
-                </p>
-              </div>
+              <p className="max-w-2xl text-pretty leading-relaxed text-zinc-400">
+                Criamos sites para negócios de todo o país, à distância, e fala sempre diretamente com quem faz o seu
+                site.
+              </p>
+              <p className="mt-3 text-sm text-zinc-400">
+                {contact.location} · {contact.hours}
+              </p>
             </Reveal>
-          </div>
 
-          {/* Telemóvel: um só bloco com linhas (ícone à esquerda); a partir de sm, 4 cartões em grelha. */}
-          <div className="grid divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:grid-cols-2 sm:gap-5 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent">
-            {differentiators.map((item, index) => {
-              const Icon = icons[item.icon];
-              return (
-                <Reveal key={item.title} delay={index * 0.08}>
-                  <div className="flex h-full gap-4 p-5 transition-colors sm:block sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/[0.03] sm:p-6 sm:hover:border-brand-orange/25">
-                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-brand-orange sm:mb-4 sm:mt-0" />
-                    <div>
-                      <h3 className="text-base font-bold leading-snug">{item.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-400 sm:mt-2">{item.body}</p>
+            {/* Telemóvel: um só bloco com linhas (ícone à esquerda); a partir de sm, 4 cartões em grelha. */}
+            <div className="mt-8 grid divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:grid-cols-2 sm:gap-5 sm:divide-y-0 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent">
+              {differentiators.map((item, index) => {
+                const Icon = icons[item.icon];
+                return (
+                  <Reveal key={item.title} delay={index * 0.08}>
+                    <div className="flex h-full gap-4 p-5 transition-colors sm:block sm:rounded-2xl sm:border sm:border-white/10 sm:bg-white/[0.03] sm:p-6 sm:hover:border-brand-orange/25">
+                      <Icon className="mt-0.5 h-6 w-6 shrink-0 text-brand-orange sm:mb-4 sm:mt-0" />
+                      <div>
+                        <h3 className="text-base font-bold leading-snug">{item.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-zinc-400 sm:mt-2">{item.body}</p>
+                      </div>
                     </div>
-                  </div>
-                </Reveal>
-              );
-            })}
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </Container>

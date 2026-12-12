@@ -25,3 +25,6 @@ dist-ssr
 
 # Cópia local da versão anterior (Brivon Tráfego)
 _backup-trafego
+
+# Originais em PNG das fotografias do hero (as versões WebP estão em src/assets/hero)
+_imagens-hero

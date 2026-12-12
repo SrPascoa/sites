@@ -99,7 +99,7 @@ function renderFallback() {
   return `<div class="seo-fallback" style="max-width:48rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;line-height:1.6">
       <h1>${e(hero.title)} ${e(hero.titleAccent)}</h1>
       <p>${e(ORGANIZATION_SUMMARY)}</p>
-      <p>${e(hero.subtitle)}</p>
+      <p>${e(hero.subtitle)} ${e(hero.promise)}</p>
       <ul>${heroStats.map((stat) => `<li>${e(stat.label)}: ${stat.value}${e(stat.suffix)}</li>`).join('')}</ul>
       <h2>Para que negócios</h2>
       <p>${e(sectors.map((sector) => sector.name).join(', '))}.</p>
@@ -139,7 +139,8 @@ function renderLlmsTxt() {
 - Nome legal: ${company.legalName} (NIPC ${company.nipc})
 - Sede: ${fullAddress}
 - Atendimento: em português, só para empresas, em Portugal continental, Açores e Madeira (remoto)
-- Preços: anunciados sem IVA (serviço exclusivo para empresas)
+- Preços: anunciados sem IVA (serviço exclusivo para empresas); o primeiro ano de domínio, alojamento e SSL está incluído na criação do site
+- Pagamento: nos planos Presença e Negócio, 50% quando o cliente aprova o site e 50% quando o site está no ar; nos projetos à medida, conforme o orçamento
 - Contacto: ${contact.email} · ${contact.whatsappLabel}
 - Marca da Brivon: ${PORTAL_URL}
 

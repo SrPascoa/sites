@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { CalendarCheck, ChevronDown, Clock, Mail, MapPin, Send } from 'lucide-react';
-import { app, contact, legalPages, whatsappUrl } from '../config/site';
+import { contact, legalPages, whatsappUrl } from '../config/site';
 import { Button, ButtonLink } from './ui/Button';
 import Reveal from './ui/Reveal';
 import { Container, SectionHeading } from './ui/Section';
@@ -64,7 +64,7 @@ export default function Contact() {
                   O próximo cliente <span className="text-gradient">já está a procurar</span>
                 </>
               }
-              subtitle="Conte-nos sobre o seu negócio. Marcamos 15 minutos de conversa e dizemos-lhe o valor final antes de começar. Sem compromisso."
+              subtitle="Conte-nos sobre o seu negócio. Respondemos por WhatsApp com o valor final. Sem reuniões, e só paga depois de ver e aprovar o site."
             />
 
             <Reveal delay={0.1}>
@@ -73,7 +73,7 @@ export default function Contact() {
                   <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
                   <div>
                     <p className="font-semibold">Resposta no próprio dia útil</p>
-                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Falamos consigo antes de qualquer proposta.</p>
+                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Com o valor final, antes de começarmos.</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-4">
@@ -87,7 +87,7 @@ export default function Contact() {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" />
                   <div>
                     <p className="font-semibold">{contact.location}</p>
-                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Reunião por videochamada ou telefone, à sua escolha.</p>
+                    <p className="mt-0.5 text-sm text-zinc-400 sm:mt-0 sm:text-zinc-500">Tudo por WhatsApp. Se quiser falar, ligamos quando o site estiver pronto para ver.</p>
                   </div>
                 </li>
               </ul>
@@ -102,10 +102,6 @@ export default function Contact() {
                 <ButtonLink href={`mailto:${contact.email}`} variant="secondary" className="sm:w-auto">
                   <Mail className="h-4 w-4" />
                   {contact.email}
-                </ButtonLink>
-                <ButtonLink href={app.booking} target="_blank" rel="noopener noreferrer" variant="secondary" className="sm:w-auto">
-                  <CalendarCheck className="h-4 w-4" />
-                  Marcar os 15 minutos
                 </ButtonLink>
               </div>
             </Reveal>

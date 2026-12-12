@@ -66,6 +66,7 @@ export const contact = {
 export const app = {
   url: 'https://app.brivon.pt',
   register: 'https://app.brivon.pt/#/register',
+  /** Não está no site (sem reunião inicial). Serve para enviar ao cliente quando o site estiver pronto para ver. */
   booking: 'https://app.brivon.pt/#/book/brivon-pt?type=40e7aa7b-5f09-4308-8dfa-26582ba700a6',
 } as const;
 

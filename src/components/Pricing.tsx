@@ -12,8 +12,8 @@ export default function Pricing() {
     <Section id="planos">
       <SectionHeading
         kicker="Preços"
-        title="Preço fechado, sem mensalidades"
-        subtitle="Paga a criação uma vez. Depois, só a anuidade que mantém o site no ar — domínio, alojamento e segurança incluídos."
+        title="Só paga depois de aprovar o site"
+        subtitle="Preço fechado, com o primeiro ano de domínio, alojamento e segurança incluído. Paga 50% quando aprova o site e 50% quando ele está no ar."
       />
 
       {/* Telemóvel e tablet: planos empilhados, numa coluna de leitura confortável. */}
@@ -44,7 +44,8 @@ export default function Pricing() {
               </span>
               {plan.period && <span className="text-zinc-500">{plan.period}</span>}
             </p>
-            <p className="mt-2 text-xs text-zinc-500">{plan.renewal}</p>
+            <p className="mt-3 text-sm font-medium text-zinc-200">{plan.included}</p>
+            <p className="mt-1 text-sm text-zinc-400">{plan.renewal}</p>
 
             <ul className="mt-7 flex-1 space-y-3.5 border-t border-white/10 pt-7">
               {plan.features.map((feature) => (

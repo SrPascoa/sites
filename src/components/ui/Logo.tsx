@@ -15,9 +15,9 @@ const sizes = {
   sm: { gap: 'gap-2.5', mark: 'h-9 w-auto', text: 'text-lg sm:text-xl' },
   /** Cabeçalho: medidas em px por ecrã (telemóvel, 1024, 1280, 1920). */
   md: {
-    gap: 'gap-2.5 lg:gap-[10.6px] min-[1920px]:gap-[11.25px]',
-    mark: 'h-11 w-auto sm:h-12 lg:h-[51px] xl:h-[59.5px] min-[1920px]:h-[63px]',
-    text: 'text-xl leading-[1.2] sm:text-2xl lg:text-[25.5px] xl:text-[29.75px] min-[1920px]:text-[31.5px]',
+    gap: 'gap-2.5 lg:gap-[10.6px] min-[120rem]:gap-[11.25px]',
+    mark: 'h-11 w-auto sm:h-12 lg:h-[51px] xl:h-[59.5px] min-[120rem]:h-[63px]',
+    text: 'text-xl leading-[1.2] sm:text-2xl lg:text-[25.5px] xl:text-[29.75px] min-[120rem]:text-[31.5px]',
   },
 };
 

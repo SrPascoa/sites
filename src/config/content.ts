@@ -11,15 +11,22 @@ export const hero = {
   title: 'Criamos o site do seu negócio.',
   titleAccent: 'No ar em 7 dias, desde 199 €.',
   subtitle:
-    'Sites profissionais para negócios locais, preparados para aparecer no Google e receber pedidos por WhatsApp. Quantos clientes o procuraram esta semana e não o encontraram?',
+    'Sites profissionais para negócios locais, preparados para aparecer no Google e receber pedidos por WhatsApp.',
+  /**
+   * Condição de pagamento dos planos Presença e Negócio (não dos projetos à medida):
+   * 50% do total quando o cliente aprova o site, antes de se comprar o domínio, e 50%
+   * com o site no ar.
+   * Se mudar, mudar também: `plans`, `pricingNote`, `methodSteps`, `faq`, Pricing e Contact.
+   */
+  promise: 'Só paga depois de ver e aprovar o site.',
 } as const;
 
 /** Métricas da barra do hero. `value` é numérico para a animação de contagem. */
 export const heroStats = [
-  { value: 199, suffix: '€', prefix: '', label: 'Site profissional, a partir de' },
-  { value: 7, suffix: ' dias', prefix: '', label: 'Da primeira conversa ao site no ar' },
-  { value: 15, suffix: ' min', prefix: '', label: 'Reunião inicial, sem compromisso' },
-  { value: 79, suffix: '€/ano', prefix: '', label: 'Domínio, alojamento e SSL' },
+  { value: 199, suffix: ' €', prefix: '', label: 'Preço inicial, com o 1.º ano incluído, sem IVA' },
+  { value: 5, suffix: ' dias', prefix: '', label: 'Até ver o seu site, antes de publicar' },
+  { value: 7, suffix: ' dias', prefix: '', label: 'Até o site estar no ar' },
+  { value: 79, suffix: ' €/ano', prefix: '', label: 'Só a partir do 2.º ano, sem IVA' },
 ] as const;
 
 /** Setores da faixa animada. `icon` é a chave do mapa de ícones em `Sectors.tsx`. */
@@ -72,7 +79,7 @@ export const serviceGroups = [
       },
       {
         name: 'Textos escritos por nós',
-        desc: 'Não precisa de escrever nada. Numa conversa de 15 minutos recolhemos o que precisamos.',
+        desc: 'Não precisa de os escrever. Diz-nos o essencial por WhatsApp e nós tratamos do resto.',
       },
       {
         name: 'A sua marca, as suas cores',
@@ -134,13 +141,13 @@ export const serviceGroups = [
   },
 ] as const;
 
-/** Calendário de entrega dia a dia. */
+/** Calendário de entrega dia a dia. Sem reunião inicial: a conversa, se o cliente quiser, é com o site já à vista (dia 5). */
 export const methodSteps = [
   {
     number: '01',
-    title: 'Conversa de 15 minutos',
+    title: 'Envia-nos o essencial',
     duration: 'Dia 1',
-    body: 'Falamos sobre o seu negócio, os seus clientes e o que o distingue. Envia-nos o logótipo e as fotografias que tiver.',
+    body: 'Diz-nos por WhatsApp o que faz, onde trabalha e o que o distingue. Junta o logótipo e as fotografias que tiver. Não é preciso reunião.',
   },
   {
     number: '02',
@@ -152,13 +159,13 @@ export const methodSteps = [
     number: '03',
     title: 'Vê o site pronto',
     duration: 'Dia 5',
-    body: 'Envia-lhe o link de pré-visualização. Pede os ajustes que quiser na ronda de revisão.',
+    body: 'Enviamos-lhe o link de pré-visualização. Se quiser, falamos nesta altura, já com o site à frente, e pede os ajustes na ronda de revisão.',
   },
   {
     number: '04',
     title: 'Aprovação e publicação',
     duration: 'Dias 6–7',
-    body: 'Só depois do seu sim: domínio, segurança e indexação no Google. O site fica no ar.',
+    body: 'Com o seu sim, paga 50% e registamos o domínio. Tratamos da segurança e da indexação no Google, e paga o resto com o site no ar.',
   },
 ] as const;
 
@@ -172,6 +179,8 @@ export const examples: readonly {
   title: string;
   body: string;
   features: readonly string[];
+  /** Site de exemplo (fictício) a mostrar no cartão; deixa de aparecer quando houver `url`. */
+  preview?: 'restaurante' | 'clinica' | 'obras';
   url?: string;
 }[] = [
   {
@@ -179,18 +188,21 @@ export const examples: readonly {
     title: 'Reservas de mesa sem telefonar',
     body: 'Menu sempre atualizado, fotografias dos pratos e reserva direta a partir do telemóvel.',
     features: ['Menu', 'Reservas', 'Mapa e horário'],
+    preview: 'restaurante',
   },
   {
     sector: 'Clínica',
     title: 'Marcações diretas pelo site',
     body: 'Especialidades, equipa e um botão de marcação visível em todas as páginas.',
     features: ['Marcações', 'Equipa', 'WhatsApp'],
+    preview: 'clinica',
   },
   {
     sector: 'Construção e remodelações',
     title: 'Obras que vendem a próxima obra',
     body: 'Galeria de trabalhos feitos e um formulário de pedido de orçamento com fotografias.',
     features: ['Galeria', 'Orçamentos', 'Zona servida'],
+    preview: 'obras',
   },
 ] as const;
 
@@ -198,16 +210,18 @@ export const examples: readonly {
 export const testimonials: readonly { quote: string; author: string; role: string }[] = [];
 
 /**
- * Planos. Criação paga uma vez + anuidade obrigatória (domínio, alojamento, SSL, pequenas alterações).
+ * Planos. A criação inclui o 1.º ano de domínio, alojamento, SSL e pequenas alterações;
+ * a anuidade obrigatória, que cobre o mesmo, só começa no 2.º ano.
  * Serviço só para empresas: valores sem IVA — ver `pricingNote`.
  */
 export const plans = [
   {
     name: 'Presença',
-    price: '199 €',
+    price: '199 €',
     period: 'criação',
     pitch: 'Para quem ainda não tem site e quer aparecer no Google com uma página profissional.',
-    renewal: '+ 79 €/ano — domínio, alojamento, SSL e pequenas alterações',
+    included: '1.º ano de domínio, alojamento e SSL incluído',
+    renewal: 'A partir do 2.º ano, 79 €/ano',
     features: [
       'Site de 1 página com várias secções',
       'Design pensado para telemóvel',
@@ -222,10 +236,11 @@ export const plans = [
   },
   {
     name: 'Negócio',
-    price: '399 €',
+    price: '399 €',
     period: 'criação',
     pitch: 'Várias páginas e presença no mapa do Google.',
-    renewal: '+ 99 €/ano — domínio, alojamento, SSL e pequenas alterações',
+    included: '1.º ano de domínio, alojamento e SSL incluído',
+    renewal: 'A partir do 2.º ano, 99 €/ano',
     features: [
       'Até 5 páginas (serviços, galeria, sobre…)',
       'Tudo o que inclui o plano Presença',
@@ -242,7 +257,8 @@ export const plans = [
     price: 'Sob orçamento',
     period: '',
     pitch: 'Para quem precisa de mais do que um site: sistemas e lojas feitos para o seu negócio.',
-    renewal: 'Valor fechado e por escrito antes de começar',
+    included: 'Valor fechado e por escrito',
+    renewal: 'Acordado antes de começar',
     features: [
       'Lojas online com pagamentos',
       'Plataformas SaaS',
@@ -257,21 +273,32 @@ export const plans = [
 
 /** Serviço só para empresas (B2B), por isso os preços são anunciados sem IVA. A particulares teriam de incluir IVA. */
 export const pricingNote =
-  'Serviço exclusivo para empresas. Valores sem IVA, que acresce à taxa legal em vigor. A anuidade começa no dia em que o site fica no ar. Páginas extra, loja online e alterações maiores são orçamentadas antes — nunca há surpresas na fatura.';
+  'Serviço exclusivo para empresas. Valores sem IVA, que acresce à taxa legal em vigor. Nos planos Presença e Negócio, o preço paga-se em duas partes: 50% quando aprova o site, antes do registo do domínio, e 50% quando o site estiver no ar. O preço inclui um ano de domínio, alojamento, SSL e pequenas alterações, a contar desse dia; a anuidade só começa no segundo ano. Nos projetos à medida, as condições vão no orçamento. Páginas extra, loja online e alterações maiores são orçamentadas antes — nunca há surpresas na fatura.';
 
 export const faq = [
   {
     q: 'Quanto custa, ao certo?',
-    a: 'A criação custa 199 € (1 página) ou 399 € (até 5 páginas). A isso soma-se uma anuidade de 79 € ou 99 € que cobre domínio, alojamento, certificado de segurança e pequenas alterações. Todos os valores são sem IVA e não há mensalidades. Lojas online, sistemas à medida e gestão de anúncios são orçamentados à parte.',
+    a: 'O site custa 199 € (1 página) ou 399 € (até 5 páginas), já com o primeiro ano de domínio, alojamento, certificado de segurança e pequenas alterações. A partir do segundo ano, paga uma anuidade de 79 € ou 99 €, que cobre o mesmo. Todos os valores são sem IVA e não há mensalidades. Lojas online, sistemas à medida e gestão de anúncios são orçamentados à parte.',
   },
   {
-    // TODO: se adotarem "paga só depois de aprovar", trocar para "Vejo o site antes de pagar?".
-    q: 'Vejo o site antes de ser publicado?',
-    a: 'Sim. Ao fim de cinco dias recebe um link com o site pronto. Pede os ajustes que quiser e só publicamos depois do seu sim.',
+    q: 'Quando é que pago?',
+    a: 'Só depois de ver o site pronto e de o aprovar. Nos planos Presença e Negócio, paga 50% do preço quando aprova, para registarmos o domínio em seu nome, e os outros 50% quando o site estiver no ar. Nos projetos à medida, as condições de pagamento vão no orçamento.',
+  },
+  {
+    q: 'Vejo o site antes de pagar?',
+    a: 'Sim. Ao fim de cinco dias recebe um link com o site pronto. Pede os ajustes incluídos no seu plano e só publicamos depois do seu sim.',
+  },
+  {
+    q: 'E se não gostar do site?',
+    a: 'Diz-nos o que mudar e ajustamos. Se mesmo assim não o aprovar, o site não é publicado e não paga nada.',
+  },
+  {
+    q: 'É preciso fazer uma reunião?',
+    a: 'Não. Começamos com o que nos enviar por WhatsApp. Se quiser falar connosco, a melhor altura é quando recebe o link com o site pronto: já o tem à frente e é mais fácil dizer o que quer mudar.',
   },
   {
     q: 'Em quanto tempo fica pronto?',
-    a: 'Em 7 dias, a contar da reunião inicial. O prazo depende de nos enviar o logótipo e as fotografias logo no início.',
+    a: 'Em 7 dias, a contar do dia em que nos envia a informação do negócio, o logótipo e as fotografias.',
   },
   {
     q: 'O domínio e o site ficam em meu nome?',
@@ -279,7 +306,7 @@ export const faq = [
   },
   {
     q: 'O que preciso de enviar?',
-    a: 'Apenas o logótipo, algumas fotografias do negócio e 15 minutos para conversarmos. Os textos escrevemos nós. Se não tiver fotografias, ajudamos a escolher imagens adequadas.',
+    a: 'Apenas o logótipo, algumas fotografias e uma breve descrição do que faz, tudo por WhatsApp. Os textos escrevemos nós. Se não tiver fotografias, ajudamos a escolher imagens adequadas.',
   },
   {
     q: 'O que não está incluído?',
@@ -299,6 +326,12 @@ export const faq = [
   },
 ] as const;
 
+/** Quem fala com o cliente, na secção "Sobre". A fotografia está em `src/assets/fabio-pascoa.webp`. */
+export const person = {
+  name: 'Fábio Páscoa',
+  role: 'É comigo que fala, desde a primeira mensagem até o site estar no ar.',
+} as const;
+
 /** Motivos de escolha, na secção "Sobre". */
 export const differentiators = [
   {
@@ -314,7 +347,7 @@ export const differentiators = [
   {
     icon: 'receipt',
     title: 'Preço fechado',
-    body: 'Sabe quanto paga antes de começar. Extras só com orçamento aprovado.',
+    body: 'Sabe quanto custa antes de começar e só paga depois de aprovar o site. Extras só com orçamento aprovado.',
   },
   {
     icon: 'handshake',

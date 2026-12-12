@@ -143,8 +143,10 @@ export default function Header() {
           solid ? 'border-b border-white/10 bg-black/80 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
-        {/* Altura em --header-h (index.css). Medidas em px por ecrã: telemóvel, 1024, 1280 e 1920. */}
-        <div className="mx-auto flex h-[var(--header-h)] w-full items-center justify-between gap-3 px-5 sm:px-6 lg:max-w-[1440px] lg:px-[42.5px] min-[1920px]:max-w-[1600px] min-[1920px]:px-[45px]">
+        {/* Altura em --header-h (index.css). Medidas em px por ecrã: telemóvel, 1024, 1280 e 1920.
+            Largura e margens iguais às do Container, para o logótipo alinhar com o conteúdo.
+            O 1920 escreve-se 120rem: em px o Tailwind punha-o antes do lg/xl (em rem) e não tinha efeito. */}
+        <div className="mx-auto flex h-[var(--header-h)] w-full items-center justify-between gap-3 px-5 sm:px-6 lg:max-w-[1600px] lg:px-8 xl:px-10">
           <a
             href="#topo"
             onClick={() => {
@@ -159,7 +161,7 @@ export default function Header() {
 
           <nav
             aria-label="Principal"
-            className="hidden items-center lg:flex lg:gap-[25.5px] xl:gap-[46.75px] min-[1920px]:gap-[49.5px]"
+            className="hidden items-center whitespace-nowrap lg:flex lg:gap-[18px] xl:gap-[34px] 2xl:gap-[46.75px] min-[120rem]:gap-[49.5px]"
           >
             {navLinks.map((link) => {
               const isActive = active === link.href;
@@ -168,7 +170,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`py-2 font-medium transition-colors hover:text-brand-orange lg:text-[15.9px] xl:text-[18px] min-[1920px]:text-[19.1px] ${
+                  className={`py-2 font-medium transition-colors hover:text-brand-orange lg:text-[15px] xl:text-[18px] min-[120rem]:text-[19.1px] ${
                     isActive ? 'text-brand-orange' : 'text-zinc-200'
                   }`}
                 >
@@ -185,9 +187,9 @@ export default function Header() {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lg:gap-[8.5px] lg:px-[21px] lg:py-[10.6px] lg:text-[14.9px] xl:px-[29.75px] xl:py-[14.9px] xl:text-[17px] min-[1920px]:px-[31.5px] min-[1920px]:py-[15.75px] min-[1920px]:text-[18px]"
+                className="whitespace-nowrap lg:gap-[8.5px] lg:px-[18px] lg:py-[10.6px] lg:text-[14.9px] xl:px-[29.75px] xl:py-[14.9px] xl:text-[17px] min-[120rem]:px-[31.5px] min-[120rem]:py-[15.75px] min-[120rem]:text-[18px]"
               >
-                <WhatsAppIcon className="lg:h-[21px] lg:w-[21px] min-[1920px]:h-[22.5px] min-[1920px]:w-[22.5px]" />
+                <WhatsAppIcon className="lg:h-[21px] lg:w-[21px] min-[120rem]:h-[22.5px] min-[120rem]:w-[22.5px]" />
                 Pedir o meu site
               </ButtonLink>
             </span>
@@ -211,14 +213,14 @@ export default function Header() {
                 title="Ecossistema Brivon"
                 aria-label="Ecossistema Brivon"
                 aria-expanded={ecosystemOpen}
-                className={`grid size-12 place-items-center rounded-xl border transition-all duration-300 lg:size-[44px] xl:size-[55px] min-[1920px]:size-[58px] [@media(orientation:landscape)_and_(max-height:500px)]:size-10 ${
+                className={`grid size-12 place-items-center rounded-xl border transition-all duration-300 lg:size-[44px] xl:size-[55px] min-[120rem]:size-[58px] [@media(orientation:landscape)_and_(max-height:500px)]:size-10 ${
                   ecosystemOpen
                     ? 'border-brand-orange/40 bg-white/15 text-brand-orange'
                     : 'border-white/10 bg-white/5 text-zinc-200 hover:border-white/20 hover:bg-white/10 hover:text-white active:bg-white/15'
                 }`}
               >
                 <svg
-                  className="h-6 w-6 lg:h-[22px] lg:w-[22px] xl:h-6 xl:w-6 min-[1920px]:h-[26px] min-[1920px]:w-[26px]"
+                  className="h-6 w-6 lg:h-[22px] lg:w-[22px] xl:h-6 xl:w-6 min-[120rem]:h-[26px] min-[120rem]:w-[26px]"
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden="true"
