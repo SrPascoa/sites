@@ -1,5 +1,5 @@
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
-import { company, contact, fullAddress, legalPages, navLinks, site, whatsappUrl } from '../config/site';
+import { company, contact, legalPages, navLinks, site, whatsappUrl } from '../config/site';
 import { serviceGroups } from '../config/content';
 import { AccordionRow } from './ui/Accordion';
 import Logo from './ui/Logo';
@@ -15,6 +15,8 @@ const socials = [
   { href: contact.social.x, label: 'X (Twitter)', Icon: XIcon },
   { href: contact.telegram, label: 'Telegram', Icon: TelegramIcon },
 ];
+
+const legalLinks = [{ label: 'Livro de Reclamações', href: company.complaintsBook }, ...legalPages];
 
 // Em ecrãs táteis (telemóvel, tablet, iPad deitado) cada link ganha altura de toque; com rato, no desktop, volta ao tamanho do texto.
 const linkClass =
@@ -124,7 +126,7 @@ export default function Footer() {
                   {contact.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-400">
+              <li className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-400 max-sm:py-1.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                 <address className="not-italic">
                   {company.address.street}
@@ -141,53 +143,46 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-7 space-y-3 border-t border-white/10 pt-6 sm:mt-14 sm:pt-8 text-xs leading-relaxed text-zinc-500">
-          <p>
-            {company.legalName} · NIPC {company.nipc} · NIF Comunitário {company.vatId} · {fullAddress}
-          </p>
-          <p>
-            <a
-              href={company.complaintsBook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-2 transition-colors hover:text-brand-orange"
-            >
-              Livro de Reclamações Eletrónico
-            </a>
-            {' · '}
-            Em caso de litígio de consumo, pode recorrer à entidade de resolução alternativa de litígios{' '}
+        {/* Informação legal. A morada está em "Contacto", logo acima: não se repete aqui. */}
+        <div className="mt-7 border-t border-white/10 pt-4 sm:mt-14 sm:pt-8">
+          <ul className="grid grid-cols-2 gap-x-4 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-1">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex min-h-11 items-center sm:inline-block sm:min-h-0 ${linkClass}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-pretty text-xs leading-relaxed text-zinc-400 sm:mt-4">
+            Em caso de litígio de consumo, pode recorrer ao{' '}
             <a
               href={company.ral.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2 transition-colors hover:text-brand-orange"
+              title={company.ral.name}
+              className="text-zinc-200 transition-colors hover:text-brand-orange"
             >
-              {company.ral.name}
+              {company.ral.acronym}
+              <span className="max-sm:sr-only"> — {company.ral.name}</span>
             </a>
             . Foro competente: {company.jurisdiction}.
           </p>
-          <p>
-            {legalPages.map((page, index) => (
-              <span key={page.href}>
-                {index > 0 && ' · '}
-                <a
-                  href={page.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 transition-colors hover:text-brand-orange"
-                >
-                  {page.label}
-                </a>
-              </span>
-            ))}
-          </p>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <p className="text-sm text-zinc-500">
-            © {new Date().getFullYear()} {company.legalName} Todos os direitos reservados.
+        <div className="mt-5 flex flex-col gap-1 border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-400 sm:mt-6 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-8 sm:pt-6">
+          <p>
+            © {new Date().getFullYear()} {company.legalName}
+            <span className="max-sm:hidden"> Todos os direitos reservados.</span>
           </p>
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-600 max-sm:hidden">Design · Google · Pedidos</p>
+          <p>
+            NIPC {company.nipc} · NIF Comunitário {company.vatId}
+          </p>
         </div>
       </Container>
     </footer>

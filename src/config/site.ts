@@ -34,7 +34,11 @@ export const company = {
   jurisdiction: 'Vila Real, Portugal',
   complaintsBook: 'https://www.livroreclamacoes.pt',
   /** Entidade de Resolução Alternativa de Litígios de Consumo (Lei n.º 144/2015). */
-  ral: { name: 'CNIACC — Centro Nacional de Informação e Arbitragem de Conflitos de Consumo', url: 'https://www.cniacc.pt' },
+  ral: {
+    acronym: 'CNIACC',
+    name: 'Centro Nacional de Informação e Arbitragem de Conflitos de Consumo',
+    url: 'https://www.cniacc.pt',
+  },
 } as const;
 
 /** Páginas legais: vivem no portal brivon.pt (as mesmas do rodapé de lá). */
