@@ -48,7 +48,8 @@ export default function Services() {
       <SectionHeading
         kicker="O que recebe"
         icon={PackageCheck}
-        title="Um site completo, sem ter de perceber nada de sites"
+        title="Um site completo,"
+        titleAccent="sem ter de perceber nada de sites"
         subtitle="Tratamos de tudo: design, textos, domínio, alojamento e Google. Só precisa de nos dizer como é o seu negócio."
       />
 

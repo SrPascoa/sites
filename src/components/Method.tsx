@@ -13,7 +13,8 @@ export default function Method() {
       <SectionHeading
         kicker="Como funciona"
         icon={Route}
-        title="Do primeiro contacto ao site no ar em 7 dias"
+        title="Do primeiro contacto"
+        titleAccent="ao site no ar em 7 dias"
         subtitle="Um processo fechado, com prazos definidos. Sabe sempre em que fase está — e nada é publicado sem o seu sim."
       />
 

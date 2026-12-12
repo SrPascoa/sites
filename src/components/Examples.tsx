@@ -73,7 +73,8 @@ export default function Examples() {
       <SectionHeading
         kicker={hasRealSites ? 'Portefólio' : 'Exemplos por setor'}
         icon={MonitorSmartphone}
-        title="Cada setor tem o seu objetivo. O site é desenhado para ele"
+        title="Cada setor tem o seu objetivo."
+        titleAccent="O site é desenhado para ele"
         subtitle={
           hasRealSites
             ? 'Sites reais de clientes, no ar e a receber pedidos.'

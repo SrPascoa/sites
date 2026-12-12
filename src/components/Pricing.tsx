@@ -59,7 +59,8 @@ export default function Pricing() {
         kicker="Preços"
         icon={Tag}
         tone="orange"
-        title="Só paga depois de aprovar o site"
+        title="Só paga depois"
+        titleAccent="de aprovar o site"
         subtitle="Preço fechado, com o primeiro ano de domínio, alojamento e segurança incluído. Paga 50% quando aprova o site e 50% quando ele está no ar."
       />
 

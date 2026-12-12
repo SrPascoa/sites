@@ -81,37 +81,44 @@ export default function HeroVisual() {
     });
 
   return (
-    <div ref={ref} className="relative w-full">
-      <div
-        role="img"
-        aria-label={`Exemplo de site para o setor ${exampleSites[active].label}, visto num portátil e num telemóvel`}
-        className="relative select-none pb-[7%]"
-      >
-        {/* Portátil */}
-        <div className="w-[88%]">
-          <div className="mx-[5%] bg-[#0b0b0c] p-[1.1%] pb-[1.5%] shadow-[0_40px_90px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/20 max-lg:rounded-t-xl lg:rounded-t-2xl">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[0.35rem] bg-zinc-900 @container">{layers('Desktop')}</div>
+    <div ref={ref} className="relative w-full max-sm:flex max-sm:min-h-0 max-sm:flex-1 max-sm:flex-col">
+      {/*
+        Telemóvel: o palco fica com a altura que sobrar no primeiro ecrã e os aparelhos ocupam a maior largura
+        que lá cabe. A altura deles é 57,7% da largura mais os 10px da base do portátil.
+      */}
+      <div className="max-sm:flex max-sm:min-h-0 max-sm:flex-1 max-sm:items-center max-sm:justify-center max-sm:[container-type:size]">
+        <div
+          role="img"
+          aria-label={`Exemplo de site para o setor ${exampleSites[active].label}, visto num portátil e num telemóvel`}
+          className="relative flow-root select-none max-sm:w-[min(100cqw,calc((100cqh-10px)/0.577))]"
+        >
+          {/* Portátil */}
+          <div className="mb-[7%] w-[88%]">
+            <div className="mx-[5%] bg-[#0b0b0c] p-[1.1%] pb-[1.5%] shadow-[0_40px_90px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/20 max-lg:rounded-t-xl lg:rounded-t-2xl">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[0.35rem] bg-zinc-900 @container">{layers('Desktop')}</div>
+            </div>
+            <div className="relative h-2.5 rounded-b-[0.9rem] rounded-t-[0.15rem] bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-800 shadow-[0_24px_40px_-8px_rgba(0,0,0,0.9)] sm:h-3.5">
+              <span className="absolute left-1/2 top-0 h-[45%] w-[14%] -translate-x-1/2 rounded-b-md bg-zinc-700/80" />
+            </div>
           </div>
-          <div className="relative h-2.5 rounded-b-[0.9rem] rounded-t-[0.15rem] bg-gradient-to-b from-zinc-300 via-zinc-500 to-zinc-800 shadow-[0_24px_40px_-8px_rgba(0,0,0,0.9)] sm:h-3.5">
-            <span className="absolute left-1/2 top-0 h-[45%] w-[14%] -translate-x-1/2 rounded-b-md bg-zinc-700/80" />
-          </div>
-        </div>
 
-        {/* Telemóvel: moldura clara e sombra larga, para se destacar do portátil e do fundo escuro. */}
-        <div className="absolute bottom-0 right-0 z-10 w-[25%] rounded-[15%/7.3%] bg-gradient-to-br from-zinc-100 via-zinc-400 to-zinc-200 p-[0.4%] shadow-[0_0_45px_6px_rgba(0,0,0,0.6),0_35px_60px_-10px_rgba(0,0,0,0.9)]">
-          <span className="absolute -right-[1.6%] top-[27%] h-[12%] w-[1.6%] rounded-r-sm bg-zinc-400" />
-          <div className="rounded-[14%/6.9%] bg-black p-[2.6%]">
-            <div className="relative aspect-[9/18.5] overflow-hidden rounded-[12%/5.8%] bg-zinc-900 @container">
-              {layers('Mobile')}
-              <span className="absolute left-1/2 top-[3.5cqw] z-20 h-[6.5cqw] w-[27cqw] -translate-x-1/2 rounded-full bg-black" />
-              <MobileWhatsApp />
+          {/* Telemóvel: moldura clara e sombra larga, para se destacar do portátil e do fundo escuro. */}
+          <div className="absolute bottom-0 right-0 z-10 w-[25%] rounded-[15%/7.3%] bg-gradient-to-br from-zinc-100 via-zinc-400 to-zinc-200 p-[0.4%] shadow-[0_0_45px_6px_rgba(0,0,0,0.6),0_35px_60px_-10px_rgba(0,0,0,0.9)]">
+            <span className="absolute -right-[1.6%] top-[27%] h-[12%] w-[1.6%] rounded-r-sm bg-zinc-400" />
+            <div className="rounded-[14%/6.9%] bg-black p-[2.6%]">
+              <div className="relative aspect-[9/18.5] overflow-hidden rounded-[12%/5.8%] bg-zinc-900 @container">
+                {layers('Mobile')}
+                <span className="absolute left-1/2 top-[3.5cqw] z-20 h-[6.5cqw] w-[27cqw] -translate-x-1/2 rounded-full bg-black" />
+                <MobileWhatsApp />
+              </div>
             </div>
           </div>
         </div>
+
       </div>
 
       {/* Escolha de setor */}
-      <div className="mt-6 flex flex-col items-center gap-3 lg:mt-7">
+      <div className="mt-3 flex flex-col items-center gap-0.5 sm:mt-6 sm:gap-3 lg:mt-7">
         <div role="group" aria-label="Escolher o setor do exemplo" className="flex w-full rounded-full border border-white/10 bg-white/5 p-1 sm:w-auto">
           {exampleSites.map((site, index) => (
             <button
@@ -119,7 +126,7 @@ export default function HeroVisual() {
               type="button"
               onClick={() => select(index)}
               aria-pressed={index === active}
-              className={`min-h-10 flex-1 rounded-full px-2 text-[0.8125rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange min-[400px]:text-sm sm:flex-none sm:px-5 ${
+              className={`min-h-9 flex-1 sm:min-h-10 rounded-full px-2 text-[0.8125rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange min-[400px]:text-sm sm:flex-none sm:px-5 ${
                 index === active ? 'bg-white text-zinc-950' : 'text-zinc-300 hover:text-white'
               }`}
             >
@@ -132,11 +139,11 @@ export default function HeroVisual() {
             type="button"
             onClick={() => setPlaying((value) => !value)}
             aria-label={playing ? 'Parar a rotação dos exemplos' : 'Retomar a rotação dos exemplos'}
-            className="grid size-9 shrink-0 place-items-center rounded-full text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
+            className="grid size-7 shrink-0 sm:size-9 place-items-center rounded-full text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
             {playing ? <Pause className="size-3.5 fill-current" /> : <Play className="size-3.5 fill-current" />}
           </button>
-          <p className="text-left text-xs text-zinc-400">Sites de exemplo, com negócios fictícios e fotografias ilustrativas.</p>
+          <p className="text-left text-xs text-zinc-400">Exemplos fictícios, com fotografias ilustrativas.</p>
         </div>
       </div>
     </div>

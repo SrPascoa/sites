@@ -18,9 +18,10 @@ export default function Pillars() {
         kicker="O custo de não ser encontrado"
         icon={TriangleAlert}
         tone="orange"
-        title={
+        title="Quem não está no Google"
+        titleAccent={
           <>
-            Quem não está no Google <span className="text-gradient">não existe</span> para quem procura
+            <span className="sm:text-gradient">não existe</span> para quem procura
           </>
         }
         subtitle="Os seus clientes já estão a pesquisar. A pergunta é se o encontram a si ou ao concorrente."

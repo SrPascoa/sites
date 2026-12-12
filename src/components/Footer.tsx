@@ -175,14 +175,13 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-5 flex flex-col gap-1 border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-400 sm:mt-6 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-8 sm:pt-6">
+        <div className="mt-5 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-white/10 pt-5 text-xs leading-relaxed text-zinc-400 sm:mt-6 sm:gap-x-8 sm:pt-6">
           <p>
             © {new Date().getFullYear()} {company.legalName}
             <span className="max-sm:hidden"> Todos os direitos reservados.</span>
           </p>
-          <p>
-            NIPC {company.nipc} · NIF Comunitário {company.vatId}
-          </p>
+          {/* O NIF comunitário é o mesmo número com "PT" antes: não se repete. */}
+          <p>NIPC {company.nipc}</p>
         </div>
       </Container>
     </footer>

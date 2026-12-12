@@ -161,7 +161,8 @@ html {
    complementares, por isso um gradiente entre eles atravessa um cinzento
    apagado, muito visível quando o título quebra em linhas no telemóvel. O azul
    fica reservado para ícones e destaques pontuais. */
-.text-gradient {
+/* `@utility` para aceitar variantes (max-sm:text-gradient). */
+@utility text-gradient {
   background: linear-gradient(100deg, #E8552D 0%, #F2711C 40%, #F5A623 100%);
   -webkit-background-clip: text;
   background-clip: text;

@@ -13,7 +13,7 @@ const proofPoints = ['Vê o site antes de aprovar', 'Domínio sempre em seu nome
 
 export default function Hero() {
   return (
-    <section id="topo" className="relative overflow-hidden pb-10 pt-6 sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-12 2xl:pt-16">
+    <section id="topo" className="relative overflow-hidden pb-10 sm:pb-20 sm:pt-14 lg:pb-28 lg:pt-12 2xl:pt-16">
       {/* Uma só luz, atrás dos ecrãs */}
       <div
         aria-hidden="true"
@@ -21,58 +21,76 @@ export default function Hero() {
       />
 
       <Container>
-        {/* Até 1024px a ordem é texto, ecrãs e garantias; a partir daí os ecrãs ocupam a coluna direita. */}
-        <div className="grid items-center gap-y-7 sm:gap-y-9 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-x-10 lg:gap-y-7 xl:gap-x-12">
-          <div className="text-center @container lg:self-end lg:text-left">
-            {/* A partir de 1024px o corpo do título acompanha a coluna (cqw): duas linhas que a preenchem, sem quebrar. */}
-            <Reveal immediate delay={0.08}>
-              <h1 className="text-balance font-display text-[2.125rem] font-bold leading-[1.08] tracking-tight min-[400px]:text-4xl sm:text-5xl lg:whitespace-nowrap lg:text-[7.5cqw] lg:leading-[1.1]">
-                {hero.title}
-                <br />
-                <span className="text-gradient">{hero.titleAccent}</span>
-              </h1>
+        {/*
+          Telemóvel: este bloco mede exatamente o que sobra do ecrã por baixo do cabeçalho e mostra tudo sem
+          cortes — título, ecrãs, texto, botões e garantias. Os ecrãs do exemplo encolhem ou crescem para caber.
+          `svh` (e não `dvh`) conta com as barras do navegador abertas e não salta durante o scroll. Os 29rem
+          são o mínimo legível: abaixo disso a página desliza, em vez de sobrepor texto.
+          Nos ecrãs muito baixos (≤ 32rem) apertam-se os espaços e saem os vistos das garantias, não o texto.
+          O bloco de texto desfaz-se com `contents` e cada parte toma o seu lugar com `order`.
+          Tablet: texto, ecrãs e garantias. A partir de 1024px os ecrãs ocupam a coluna direita.
+        */}
+        <div className="max-sm:h-[max(calc(100svh-var(--header-h)-1px),29rem)] max-sm:[container-type:size]">
+          <div className="grid items-center gap-y-3 max-sm:flex max-sm:h-full max-sm:flex-col max-sm:items-stretch max-sm:justify-between max-sm:pb-4 max-sm:pt-2 [@container(max-height:32rem)]:gap-y-2 [@container(max-height:32rem)]:pb-2 [@container(max-height:32rem)]:pt-1 sm:gap-y-9 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-x-10 lg:gap-y-7 xl:gap-x-12">
+            <div className="text-center @container max-sm:contents lg:self-end lg:text-left">
+              {/* Telemóvel: duas linhas à largura do ecrã; nos mais altos, a frase cresce para duas linhas e a oferta fica inteira numa só, por baixo. */}
+              {/* A partir de 1024px o corpo do título acompanha a coluna (cqw): duas linhas que a preenchem, sem quebrar. */}
+              <Reveal immediate delay={0.08} className="max-sm:order-1 max-sm:text-center">
+                <h1 className="text-balance font-display text-[min(calc((100vw-2.5rem)/13.6),2.5rem)] font-bold leading-[1.12] tracking-tight [@container(min-height:43rem)]:text-[min(11.6vw,3.25rem)] [@container(min-height:43rem)]:leading-[1.04] sm:text-5xl sm:leading-[1.08] lg:whitespace-nowrap lg:text-[7.5cqw] lg:leading-[1.1]">
+                  {hero.title}
+                  <br />
+                  <span className="text-gradient tracking-tight [@container(min-height:43rem)]:whitespace-nowrap [@container(min-height:43rem)]:text-[min(calc((100vw-2.5rem)/13.4),2rem)]">
+                    {hero.titleAccent}
+                  </span>
+                </h1>
+              </Reveal>
+
+              <Reveal immediate delay={0.16} className="max-sm:order-3 max-sm:text-center">
+                <p className="mx-auto max-w-2xl text-pretty text-sm leading-snug text-zinc-300 [@container(min-height:43rem)]:text-base sm:mt-5 sm:text-xl sm:leading-relaxed lg:mx-0 lg:mt-6 lg:text-lg lg:leading-relaxed 2xl:text-xl 2xl:leading-relaxed">
+                  {hero.subtitle} <strong className="mt-1 block sm:mt-1.5 font-semibold text-white">{hero.promise}</strong>
+                </p>
+              </Reveal>
+
+              <Reveal immediate delay={0.24} className="max-sm:order-4">
+                <div className="flex items-center justify-center gap-2.5 sm:mt-8 sm:gap-4 lg:justify-start">
+                  <ButtonLink
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="lg"
+                    className="whitespace-nowrap max-sm:flex-1 max-sm:px-3 max-sm:py-3 max-[359px]:text-sm"
+                  >
+                    <WhatsAppIcon className="h-5 w-5" />
+                    Pedir o meu site
+                  </ButtonLink>
+                  <ButtonLink
+                    href="#planos"
+                    variant="secondary"
+                    size="lg"
+                    className="whitespace-nowrap max-sm:px-5 max-sm:py-3 max-[359px]:px-4 max-[359px]:text-sm"
+                  >
+                    Ver preços
+                    <ArrowRight className="h-5 w-5 max-sm:hidden" />
+                  </ButtonLink>
+                </div>
+              </Reveal>
+            </div>
+
+            <Reveal immediate delay={0.2} className="max-sm:order-2 max-sm:flex max-sm:max-h-[calc(57.7vw+5rem)] max-sm:min-h-0 max-sm:flex-1 max-sm:flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <HeroVisual />
             </Reveal>
 
-            <Reveal immediate delay={0.16}>
-              <p className="mx-auto mt-5 max-w-2xl text-pretty text-[1.0625rem] leading-relaxed text-zinc-300 sm:text-xl lg:mx-0 lg:mt-6 lg:text-lg 2xl:text-xl 2xl:leading-relaxed">
-                {hero.subtitle} <strong className="mt-1.5 block font-semibold text-white">{hero.promise}</strong>
-              </p>
-            </Reveal>
-
-            <Reveal immediate delay={0.24}>
-              <div className="mt-6 flex flex-col items-center sm:mt-8 justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
-                <ButtonLink
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  size="lg"
-                  className="w-full whitespace-nowrap sm:w-auto"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  Pedir o meu site
-                </ButtonLink>
-                <ButtonLink href="#planos" variant="secondary" size="lg" className="w-full whitespace-nowrap sm:w-auto">
-                  Ver preços
-                  <ArrowRight className="h-5 w-5" />
-                </ButtonLink>
-              </div>
+            <Reveal immediate delay={0.32} className="max-sm:order-5 lg:self-start">
+              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 max-sm:grid max-sm:grid-cols-3 max-sm:items-start max-sm:gap-x-2 lg:justify-start lg:gap-x-3 lg:max-xl:flex-col lg:max-xl:items-start">
+                {proofPoints.map((point) => (
+                  <li key={point} className="flex items-center gap-1.5 text-[0.8125rem] text-zinc-400 max-sm:flex-col max-sm:gap-1 max-sm:text-balance max-sm:text-center max-sm:text-xs max-sm:leading-tight sm:gap-2 sm:text-sm lg:gap-1.5 lg:text-[0.8125rem] xl:max-2xl:text-xs">
+                    <CircleCheckBig className="h-4 w-4 shrink-0 text-brand-orange/80 [@container(max-height:32rem)]:hidden" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
           </div>
-
-          <Reveal immediate delay={0.2} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <HeroVisual />
-          </Reveal>
-
-          <Reveal immediate delay={0.32} className="lg:self-start">
-            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 max-sm:mx-auto max-sm:w-fit max-sm:flex-col max-sm:items-start max-sm:gap-y-1.5 lg:justify-start lg:gap-x-3 lg:max-xl:flex-col lg:max-xl:items-start">
-              {proofPoints.map((point) => (
-                <li key={point} className="flex items-center gap-1.5 text-[0.8125rem] text-zinc-400 sm:gap-2 sm:text-sm lg:gap-1.5 lg:text-[0.8125rem] xl:max-2xl:text-xs">
-                  <CircleCheckBig className="h-4 w-4 shrink-0 text-brand-orange/80" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
 
         {/* Barra de métricas */}

@@ -25,7 +25,8 @@ export default function Faq() {
       <SectionHeading
         kicker="Perguntas frequentes"
         icon={CircleQuestionMark}
-        title="O que todos perguntam antes de avançar"
+        title="O que todos perguntam"
+        titleAccent="antes de avançar"
         subtitle="Se a sua dúvida não estiver aqui, é só chamar no WhatsApp — respondemos sem compromisso."
       />
 

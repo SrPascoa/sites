@@ -61,11 +61,8 @@ export default function Contact() {
               kicker="Vamos falar"
               icon={Send}
               tone="orange"
-              title={
-                <>
-                  O próximo cliente <span className="text-gradient">já está a procurar</span>
-                </>
-              }
+              title="O próximo cliente"
+              titleAccent={<span className="sm:text-gradient">já está a procurar</span>}
               subtitle="Conte-nos sobre o seu negócio. Respondemos por WhatsApp com o valor final. Sem reuniões, e só paga depois de ver e aprovar o site."
             />
 

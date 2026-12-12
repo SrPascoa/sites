@@ -44,6 +44,11 @@ type HeadingProps = {
   /** Cor do ícone: azul para informação, laranja para o problema, o preço e o contacto. */
   tone?: 'blue' | 'orange';
   title: ReactNode;
+  /**
+   * Segunda parte do título. No telemóvel fica inteira numa só linha laranja, mais pequena, por baixo da
+   * primeira (como no hero); nos outros ecrãs continua a frase. Até cerca de 33 letras, para caber a 320px.
+   */
+  titleAccent?: ReactNode;
   subtitle?: string;
   /** Alinhamento do bloco de título. */
   align?: 'center' | 'left';
@@ -55,6 +60,7 @@ export function SectionHeading({
   icon: Icon,
   tone = 'blue',
   title,
+  titleAccent,
   subtitle,
   align = 'center',
   className = '',
@@ -84,7 +90,17 @@ export function SectionHeading({
           {kicker}
         </span>
       )}
-      <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{title}</h2>
+      <h2 className="text-balance text-[min(calc((100vw-2.5rem)/10.3),2.75rem)] font-bold tracking-tight max-sm:leading-[1.1] sm:text-4xl lg:text-5xl">
+        {title}
+        {titleAccent && (
+          <>
+            {' '}
+            <span className="max-sm:text-gradient max-sm:mt-1.5 max-sm:block max-sm:w-fit max-sm:whitespace-nowrap max-sm:text-[min(calc((100vw-2.5rem)/15),1.75rem)] max-sm:leading-tight max-sm:tracking-tight">
+              {titleAccent}
+            </span>
+          </>
+        )}
+      </h2>
       {subtitle && <p className="mt-4 text-pretty text-base leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">{subtitle}</p>}
     </Reveal>
   );
