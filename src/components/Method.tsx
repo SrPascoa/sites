@@ -9,10 +9,8 @@ export default function Method() {
   const isPhone = useIsPhone();
 
   return (
-    <Section id="metodo">
+    <Section id="metodo" label="Como funciona" icon={Route}>
       <SectionHeading
-        kicker="Como funciona"
-        icon={Route}
         title="Do primeiro contacto"
         titleAccent="ao site no ar em 7 dias"
         subtitle="Um processo fechado, com prazos definidos. Sabe sempre em que fase está — e nada é publicado sem o seu sim."

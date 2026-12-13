@@ -69,10 +69,8 @@ export default function Examples() {
   const hasRealSites = examples.some((item) => item.url);
 
   return (
-    <Section id="exemplos" muted>
+    <Section id="exemplos" label={hasRealSites ? 'Portefólio' : 'Exemplos por setor'} icon={MonitorSmartphone} band="raised">
       <SectionHeading
-        kicker={hasRealSites ? 'Portefólio' : 'Exemplos por setor'}
-        icon={MonitorSmartphone}
         title="Cada setor tem o seu objetivo."
         titleAccent="O site é desenhado para ele"
         subtitle={

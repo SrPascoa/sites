@@ -4,7 +4,7 @@ import { CalendarCheck, ChevronDown, Clock, Mail, MapPin, Send } from 'lucide-re
 import { contact, legalPages, whatsappUrl } from '../config/site';
 import { Button, ButtonLink } from './ui/Button';
 import Reveal from './ui/Reveal';
-import { Container, SectionHeading } from './ui/Section';
+import { Section, SectionHeading } from './ui/Section';
 import { WhatsAppIcon } from './ui/icons';
 
 const situationOptions = [
@@ -48,19 +48,18 @@ export default function Contact() {
   }
 
   return (
-    <section id="contato" className="relative overflow-hidden py-12 max-sm:border-t max-sm:border-brand-orange/40 max-sm:bg-[#24130a] sm:py-24 lg:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-brand-orange/10 blur-[130px]" />
-      </div>
-
-      <Container>
+    <Section
+      id="contato"
+      label="Vamos falar"
+      icon={Send}
+      tone="orange"
+      band="warm"
+      glow={<div className="absolute left-1/2 top-0 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-brand-orange/10 blur-[130px]" />}
+    >
         <div className="grid gap-8 sm:gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <SectionHeading
               align="left"
-              kicker="Vamos falar"
-              icon={Send}
-              tone="orange"
               title="O próximo cliente"
               titleAccent={<span className="sm:text-gradient">já está a procurar</span>}
               subtitle="Conte-nos sobre o seu negócio. Respondemos por WhatsApp com o valor final. Sem reuniões, e só paga depois de ver e aprovar o site."
@@ -207,7 +206,6 @@ export default function Contact() {
             </form>
           </Reveal>
         </div>
-      </Container>
-    </section>
+    </Section>
   );
 }

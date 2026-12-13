@@ -13,11 +13,8 @@ export default function Pillars() {
   const isPhone = useIsPhone();
 
   return (
-    <Section id="diferenca">
+    <Section id="diferenca" label="O custo de não ser encontrado" icon={TriangleAlert} tone="orange">
       <SectionHeading
-        kicker="O custo de não ser encontrado"
-        icon={TriangleAlert}
-        tone="orange"
         title="Quem não está no Google"
         titleAccent={
           <>

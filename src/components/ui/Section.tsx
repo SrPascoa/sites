@@ -14,35 +14,48 @@ type SectionProps = {
   id?: string;
   children: ReactNode;
   className?: string;
+  /** Nome da secção, na aba do separador. */
+  label: string;
+  /** Ícone da aba: identifica de imediato o tipo de informação. */
+  icon: LucideIcon;
+  /** Cor do ícone: azul para informação, laranja para o problema, o preço e o contacto. */
+  tone?: 'blue' | 'orange';
   /**
-   * Faixa alternada, para alternar o ritmo visual da página. Abaixo de 1024px é
-   * mais clara e com contorno visível; no telemóvel é uma faixa cinzenta opaca,
-   * porque é ela que separa as secções.
+   * Fundo da secção. `raised` e `base` alternam ao longo da página (duas
+   * seguidas nunca levam o mesmo); `warm` é só o do contacto, no fim.
    */
-  muted?: boolean;
+  band?: 'base' | 'raised' | 'warm';
+  /** Brilhos de fundo, recortados pelos limites da secção. */
+  glow?: ReactNode;
 };
 
-/** Fundo da faixa alternada, partilhado com as secções que não usam `Section` (Sobre). */
-export const mutedBand =
-  'border-y border-white/10 bg-white/[0.04] max-sm:border-white/15 max-sm:bg-[#17191e] lg:border-white/5 lg:bg-black/40';
-
-export function Section({ id, children, className = '', muted = false }: SectionProps) {
+/**
+ * Cada secção é uma folha opaca com uma aba, como o separador de um dossier
+ * (igual a obras.brivon.pt e landing.brivon.pt): fundo próprio e uma aba com o
+ * ícone e o nome, que sobe por cima da secção anterior. O padding de baixo é
+ * maior para dar lugar à aba da secção seguinte. Estilos em `.section-band`
+ * no index.css.
+ */
+export function Section({ id, children, className = '', label, icon: Icon, tone = 'blue', band = 'base', glow }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={`py-12 sm:py-24 lg:py-32 ${muted ? mutedBand : ''} ${className}`}
-    >
+    <section id={id} className={`section-band section-band-${band} pt-10 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36 ${className}`}>
+      {/* O recorte fica aqui e não na secção, senão cortava a aba. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        {glow}
+      </div>
+
+      <p className="section-tab">
+        <Icon aria-hidden="true" className={`size-4 shrink-0 lg:size-5 ${tone === 'blue' ? 'text-brand-blue' : 'text-brand-orange'}`} />
+        <span className="truncate text-white">{label}</span>
+      </p>
+
       <Container>{children}</Container>
     </section>
   );
 }
 
+/** O nome da secção não vem aqui: está na aba de `Section`. */
 type HeadingProps = {
-  kicker?: string;
-  /** Ícone da secção, só no telemóvel: identifica de imediato o tipo de informação. */
-  icon?: LucideIcon;
-  /** Cor do ícone: azul para informação, laranja para o problema, o preço e o contacto. */
-  tone?: 'blue' | 'orange';
   title: ReactNode;
   /**
    * Segunda parte do título. No telemóvel fica inteira numa só linha laranja, mais pequena, por baixo da
@@ -56,9 +69,6 @@ type HeadingProps = {
 };
 
 export function SectionHeading({
-  kicker,
-  icon: Icon,
-  tone = 'blue',
   title,
   titleAccent,
   subtitle,
@@ -71,25 +81,6 @@ export function SectionHeading({
 
   return (
     <Reveal className={`${centered ? 'mx-auto max-w-3xl text-left sm:text-center' : 'max-w-2xl'} ${className}`}>
-      {kicker && Icon && (
-        <p className="mb-4 flex items-center gap-3 sm:hidden">
-          <span
-            className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${
-              tone === 'blue' ? 'bg-brand-deep' : 'bg-brand-orange'
-            }`}
-          >
-            <Icon className="size-5.5" />
-          </span>
-          <span className="font-display text-lg font-semibold text-zinc-200">{kicker}</span>
-        </p>
-      )}
-      {kicker && (
-        <span
-          className={`mb-4 inline-flex items-center ${Icon ? 'max-sm:hidden' : ''} gap-2 rounded-full border border-brand-orange/25 bg-brand-orange/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-orange`}
-        >
-          {kicker}
-        </span>
-      )}
       <h2 className="text-balance text-[min(calc((100vw-2.5rem)/10.3),2.75rem)] font-bold tracking-tight max-sm:leading-[1.1] sm:text-4xl lg:text-5xl">
         {title}
         {titleAccent && (

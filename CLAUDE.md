@@ -29,6 +29,10 @@ Landing page de página única (React 19 + Vite + Tailwind 4) do serviço de cri
 
 Não há `react-helmet-async`: em React 19 ele só acrescenta etiquetas (não substitui as do `index.html`) e duplicava o título e a descrição. Se um dia houver mais páginas, cada uma precisa do seu título, descrição e canónico (`https://sites.brivon.pt/caminho`), formato `Página | Brivon Sites`, e de entrar no sitemap.
 
+## Separadores de secção
+
+Cada secção usa `Section` (`src/components/ui/Section.tsx`): fundo opaco e uma aba com ícone e nome, como os separadores de um dossier — igual a obras.brivon.pt e landing.brivon.pt. O nome da secção vai em `label` (não há etiqueta por cima do título). Os fundos alternam `raised` / `base` (`band`), duas secções seguidas nunca com o mesmo; `warm` é só o do contacto. Ao acrescentar ou tirar uma secção, refazer a alternância. O bloco antes de uma secção precisa de ~64px em baixo para a aba (ver `Sectors`). Estilos em `.section-band` no `index.css`.
+
 ## Formulário de contacto
 
 `src/components/Contact.tsx` não tem backend: abre o WhatsApp (`wa.me`) com a mensagem preenchida.

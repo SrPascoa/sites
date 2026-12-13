@@ -29,7 +29,7 @@ export default function Sectors() {
   ];
 
   return (
-    <section className="border-y border-white/10 bg-white/[0.04] lg:border-white/5 lg:bg-black/40 py-6 sm:py-10">
+    <section className="border-y border-white/10 bg-white/[0.04] lg:border-white/5 lg:bg-black/40 pt-6 pb-16 sm:pt-10 sm:pb-20">
       <Container>
         <p className="mb-4 text-balance text-center text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 sm:mb-7 sm:tracking-[0.2em]">
           Sites para negócios locais de todos os setores

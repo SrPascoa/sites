@@ -44,10 +44,8 @@ export default function Services() {
     setOpenIds((ids) => (ids.includes(id) ? ids.filter((open) => open !== id) : [...ids, id]));
 
   return (
-    <Section id="servicos" muted>
+    <Section id="servicos" label="O que recebe" icon={PackageCheck} band="raised">
       <SectionHeading
-        kicker="O que recebe"
-        icon={PackageCheck}
         title="Um site completo,"
         titleAccent="sem ter de perceber nada de sites"
         subtitle="Tratamos de tudo: design, textos, domínio, alojamento e Google. Só precisa de nos dizer como é o seu negócio."

@@ -21,10 +21,8 @@ export default function Faq() {
   const collapsed = isPhone && !showAll;
 
   return (
-    <Section id="faq">
+    <Section id="faq" label="Perguntas frequentes" icon={CircleQuestionMark}>
       <SectionHeading
-        kicker="Perguntas frequentes"
-        icon={CircleQuestionMark}
         title="O que todos perguntam"
         titleAccent="antes de avançar"
         subtitle="Se a sua dúvida não estiver aqui, é só chamar no WhatsApp — respondemos sem compromisso."

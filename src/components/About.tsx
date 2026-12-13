@@ -4,7 +4,7 @@ import fabioPascoa from '../assets/fabio-pascoa.webp';
 import { differentiators, person } from '../config/content';
 import { contact, site } from '../config/site';
 import Reveal from './ui/Reveal';
-import { Container, SectionHeading, mutedBand } from './ui/Section';
+import { SectionHeading, Section } from './ui/Section';
 import { useIsPhone } from './ui/useMediaQuery';
 
 const icons: Record<string, LucideIcon> = {
@@ -18,14 +18,11 @@ export default function About() {
   const isPhone = useIsPhone();
 
   return (
-    <section id="sobre" className={`${mutedBand} py-12 sm:py-24 lg:py-32`}>
-      <Container>
+    <Section id="sobre" label="Sobre a Brivon" icon={UserRound} band="raised">
         {/* Telemóvel: título, fotografia, resto. A partir de lg a fotografia ocupa a coluna esquerda. */}
         <div className="grid gap-6 sm:gap-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8 xl:gap-x-20">
           <SectionHeading
             align="left"
-            kicker="Sobre a Brivon"
-            icon={UserRound}
             title="Quem está por trás"
             subtitle={`A ${site.name} faz sites para negócios que não têm tempo para pensar em sites. Envia-nos o essencial por WhatsApp, tratamos do resto e só publicamos quando estiver satisfeito.`}
             className="lg:col-start-2"
@@ -92,7 +89,6 @@ export default function About() {
             )}
           </div>
         </div>
-      </Container>
-    </section>
+    </Section>
   );
 }
