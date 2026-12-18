@@ -90,7 +90,7 @@ export default function HeroVisual() {
         <div
           role="img"
           aria-label={`Exemplo de site para o setor ${exampleSites[active].label}, visto num portátil e num telemóvel`}
-          className="relative flow-root select-none max-sm:w-[min(100cqw,calc((100cqh-10px)/0.577))]"
+          className="relative flow-root select-none lg:mx-auto lg:w-[min(100%,max(16rem,calc((100svh-var(--header-h)-19rem)*1.65)))] max-sm:w-[min(100cqw,calc((100cqh-10px)/0.577))]"
         >
           {/* Portátil */}
           <div className="mb-[7%] w-[88%]">
@@ -118,7 +118,7 @@ export default function HeroVisual() {
       </div>
 
       {/* Escolha de setor */}
-      <div className="mt-3 flex flex-col items-center gap-0.5 sm:mt-6 sm:gap-3 lg:mt-7">
+      <div className="mt-3 flex flex-col items-center gap-0.5 sm:mt-6 sm:gap-3 lg:mt-[clamp(0.5rem,2svh,1.75rem)]">
         <div role="group" aria-label="Escolher o setor do exemplo" className="flex w-full rounded-full border border-white/10 bg-white/5 p-1 sm:w-auto">
           {exampleSites.map((site, index) => (
             <button
