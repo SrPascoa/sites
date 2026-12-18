@@ -19,5 +19,10 @@ export default defineConfig({
     // interfaces, o que resolve o IPv4 e ainda permite abrir o site no
     // telemóvel pelo IP da rede local (o Vite imprime esse endereço ao arrancar).
     host: true,
+    // Porta própria: na 5173 (predefinida do Vite) outro projeto a escutar só em
+    // [::1] ficava com o `localhost` e abria o site errado. Com `strictPort`, se
+    // a porta estiver ocupada o Vite dá erro em vez de mudar sem avisar.
+    port: 3010,
+    strictPort: true,
   },
 })
